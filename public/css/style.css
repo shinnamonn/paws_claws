@@ -1,0 +1,25 @@
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+}
+
+/* Brand Colors */
+.bg-brown { background-color: #5C4033; }
+.btn-brand {
+  background-color: #BB3B17;
+  color: white;
+}
+.btn-brand:hover {
+  background-color: #5C4033;
+  color: white;
+}
+
+/* Hero section */
+.hero-section {
+  background: url('/images/hero-pets.jpg') center/cover no-repeat;
+  padding: 100px 20px;
+}
