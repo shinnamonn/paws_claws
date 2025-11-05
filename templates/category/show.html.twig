@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Category Details{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <h2 class="mb-4 text-brown text-center">Category Details</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle shadow-sm">
+            <thead class="table-brown text-white">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.description|default('No description available.') }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_category_index') }}" class="btn btn-outline-secondary me-2">⬅ Back to list</a>
+        <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn btn-brown">✏️ Edit</a>
+    </div>
+
+    <div class="text-center mt-3">
+        {{ include('category/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

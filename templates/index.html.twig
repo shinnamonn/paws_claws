@@ -1,8 +1,94 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Home | Paws & Claws{% endblock %}
-
 {% block body %}
-  <h1>Welcome to Paws & Claws 🐾</h1>
-  <p>This is your homepage!</p>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-brown">Products</h2>
+  </div>
+
+  {% if products is empty %}
+    <div class="alert alert-info">No products found.</div>
+  {% else %}
+    <div class="row g-4">
+      {% for product in products %}
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card product-card h-100">
+            <div class="card-img-wrapper">
+              {% if product.image %}
+                <img src="{{ asset('uploads/images/' ~ product.image) }}" class="product-img" alt="{{ product.name }}">
+              {% else %}
+                <img src="{{ asset('images/default.png') }}" class="product-img" alt="No image">
+              {% endif %}
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-semibold">{{ product.name }}</h5>
+              <p class="card-text flex-grow-1">{{ product.description|length > 80 ? product.description[:80] ~ '...' : product.description }}</p>
+              <div class="mt-auto">
+                <p class="fw-bold text-success mb-1">₱{{ product.price|number_format(2, '.', ',') }}</p>
+                {% if product.category %}
+                  <p class="text-muted small mb-2">Category: {{ product.category.name }}</p>
+                {% endif %}
+
+                {# Stock + Last updated #}
+                {% set totalStock = 0 %}
+                {% set lastUpdated = null %}
+                {% for stock in product.stocks %}
+                  {% set totalStock = totalStock + stock.quantity %}
+                  {% if lastUpdated is null or stock.updatedAt > lastUpdated %}
+                    {% set lastUpdated = stock.updatedAt %}
+                  {% endif %}
+                {% endfor %}
+                <p class="text-muted small">
+                  <strong>Stocks:</strong> {{ totalStock }}<br>
+                  {% if lastUpdated %}
+                    <small>Last updated: {{ lastUpdated|date('M d, Y h:i A') }}</small>
+                  {% else %}
+                    <small>No updates yet</small>
+                  {% endif %}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# Add Product Modal Section #}
+  <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-brown text-white">
+          <h5 class="modal-title" id="addProductModalLabel">Add New Product</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          {{ form_start(form_create_product, {'attr': {'enctype': 'multipart/form-data'}}) }}
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                {{ form_row(form_create_product.name) }}
+              </div>
+              <div class="col-md-6 mb-3">
+                {{ form_row(form_create_product.price) }}
+              </div>
+              <div class="col-md-12 mb-3">
+                {{ form_row(form_create_product.description) }}
+              </div>
+              <div class="col-md-6 mb-3">
+                {{ form_row(form_create_product.category) }}
+              </div>
+              <div class="col-md-6 mb-3">
+                {{ form_row(form_create_product.image) }}
+              </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-brown">Save Product</button>
+          {{ form_end(form_create_product) }}
+        </div>
+      </div>
+    </div>
+  </div>
 {% endblock %}

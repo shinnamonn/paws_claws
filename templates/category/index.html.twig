@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Categories | Paws & Claws{% endblock %}
+
+{% block body %}
+  <div class="container my-5">
+    <h1 class="text-center mb-4 text-brown">Product Categories</h1>
+
+    <div class="text-end mb-3">
+      <a href="{{ path('app_category_new') }}" class="btn btn-brown">➕ Add New Category</a>
+    </div>
+
+    {% if categories is not empty %}
+      <div class="row g-4">
+        {% for category in categories %}
+          <div class="col-md-4">
+            <div class="category-card text-center p-3 border rounded shadow-sm">
+              <div class="card-body">
+                <h5 class="fw-bold">{{ category.name }}</h5>
+                <p class="text-muted small">{{ category.description|default('No description available.') }}</p>
+                <a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn btn-outline-secondary btn-sm">View</a>
+                <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn btn-brown btn-sm">Edit</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center mt-5">No categories found. Add one to get started!</p>
+    {% endif %}
+  </div>
+{% endblock %}

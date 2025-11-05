@@ -1,10 +1,19 @@
 body {
-  font-family: 'Roboto', sans-serif;
+  background-color: #fdf8f3;
+  font-family: 'Poppins', sans-serif;
 }
 
-h1, h2, h3, h4, h5 {
-  font-family: 'Poppins', sans-serif;
-  font-weight: bold;
+.navbar.bg-brown {
+  background-color: #6b3e26;
+}
+
+footer.bg-brown {
+  background-color: #6b3e26;
+}
+
+h1 {
+  color: #4b2e1e;
+  font-weight: 600;
 }
 
 /* Brand Colors */
@@ -22,4 +31,150 @@ h1, h2, h3, h4, h5 {
 .hero-section {
   background: url('/images/hero-pets.jpg') center/cover no-repeat;
   padding: 100px 20px;
+} 
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background-color: #fffdf9;
+  color: #333;
+}
+
+header {
+  background-color: #5C4033;
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.logo span {
+  font-family: 'Poppins', sans-serif;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+nav a {
+  color: white;
+  margin: 0 1rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #bb3b17;
+}
+
+main {
+  padding: 2rem;
+  text-align: center;
+}
+
+button, .btn {
+  background-color: #bb3b17;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+  background-color: #5C4033;
+}
+
+footer {
+  background-color: #5C4033;
+  color: #ddd;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+
+/* PRODUCT CRUD css */
+.table th {
+  background-color: #f8f9fa;
+}
+
+/* Custom brown button */
+.btn-brown {
+  background-color: #6b3e26;
+  color: white;
+  border: none;
+}
+
+.btn-brown:hover {
+  background-color: #4b2e1e;
+  color: #fff;
+}
+
+/* Links for CRUD actions */
+a.action-link {
+  text-decoration: none;
+  margin-right: 10px;
+  color: #6b3e26;
+}
+
+a.action-link:hover {
+  text-decoration: underline;
+}
+
+
+/* CATEGORY CRUD css */
+
+/* Card layout for categories */
+.category-card {
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.category-card .card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.category-card h5 {
+  color: #6b3e26;
+  font-weight: bold;
+}
+
+.category-card p {
+  color: #555;
+}
+
+/* Buttons */
+.btn-brown {
+  background-color: #6b3e26;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+.btn-brown:hover {
+  background-color: #4b2e1e;
 }

@@ -1,44 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>{% block title %}Paws & Claws{% endblock %}</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Paws & Claws Admin{% endblock %}</title>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    {# Bootstrap #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-brown">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">
-        <img src="/images/logo.png" alt="Logo" height="40" class="me-2"> Paws & Claws
-      </a>
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Cart 🛒</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
-        </ul>
+    {% block stylesheets %}{% endblock %}
+  </head>
+
+  <body class="bg-light">
+    <div id="wrapper">
+
+      <!-- Sidebar: replace previous sidebar markup -->
+      <aside id="sidebar-wrapper" class="sidebar-outer">
+        <div class="sidebar-inner">
+          <!-- Top: logo + name -->
+          <div class="brand px-3 py-3 d-flex align-items-center">
+            <img src="{{ asset('images/P&C.png') }}" alt="Logo" class="brand-logo me-2">
+            <a href="{{ path('app_main') }}" class="brand-title text-white text-decoration-none">Paws & Claws</a>
+          </div>
+
+          <!-- small profile area (optional) -->
+          <div class="profile px-3 py-3 d-flex align-items-center">
+            <div class="avatar me-3">P</div>
+            <div>
+              <div class="profile-name">Admin</div>
+              <div class="profile-email small text-white-50">admin@paws.local</div>
+            </div>
+          </div>
+
+          <div class="list-group list-group-flush mt-3">
+            <a href="{{ path('app_products_index') }}" class="list-group-item list-group-item-action border-0 text-white" data-close-sidebar>
+              Products
+            </a>
+            <a href="{{ path('app_products_new') }}" class="list-group-item list-group-item-action border-0 text-white" data-close-sidebar>
+              Add Product
+            </a>
+            <a href="{{ path('app_category_index') }}" class="list-group-item list-group-item-action border-0 text-white" data-close-sidebar>
+              Categories
+            </a>
+            <a href="{{ path('app_stocks_index') }}" class="list-group-item list-group-item-action border-0 text-white" data-close-sidebar>
+              Stocks
+            </a>
+          </div>
+
+          <div class="sidebar-spacer"></div>
+
+          <div class="sidebar-footer px-3 py-3">
+            <a href="#" class="nav-link px-3 py-2 d-flex align-items-center text-white-50">
+              ⎋ <span class="ms-2">Logout</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Overlay for mobile -->
+      <div id="sidebar-overlay"></div>
+
+      <!-- Main page content -->
+      <div id="page-content-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-3 shadow-sm">
+          <!-- mobile toggle (visible on small screens) -->
+          <button id="menu-toggle" class="btn btn-outline-secondary d-lg-none me-3" aria-label="Toggle sidebar">☰</button>
+          <span class="navbar-brand fw-bold">Admin Dashboard</span>
+        </nav>
+
+        <!-- Page Body -->
+        <main class="p-4">
+          {% block body %}{% endblock %}
+        </main>
       </div>
     </div>
-  </nav>
 
-  <!-- Page content -->
-  <main class="container my-5">
-    {% block body %}{% endblock %}
-  </main>
+    <!--Sidebar Toggle JS (safe if no toggle present) -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const wrapper = document.getElementById('wrapper');
+        const toggle = document.getElementById('menu-toggle'); // may be null on desktop
+        const overlay = document.getElementById('sidebar-overlay');
+        const sidebarLinks = document.querySelectorAll('[data-close-sidebar]');
 
-  <!-- Footer -->
-  <footer class="bg-brown text-center text-white p-3">
-    &copy; {{ "now"|date("Y") }} Paws & Claws – All rights reserved.
-  </footer>
+        if (toggle) {
+          toggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            wrapper.classList.toggle('toggled');
+          });
+        }
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+        if (overlay) {
+          overlay.addEventListener('click', function () {
+            wrapper.classList.remove('toggled');
+          });
+        }
+
+        sidebarLinks.forEach(function (el) {
+          el.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 991.98px)').matches) {
+              wrapper.classList.remove('toggled');
+            }
+          });
+        });
+      });
+    </script>
+
+    <!-- Embedded CSS: sidebar + page styles -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap');
+
+      /* Global */
+      body {
+        font-family: 'Roboto', sans-serif;
+        background: #f6f6f5;
+        color: #33291f;
+      }
+      h1,h2,h3,.fw-bold { font-family: 'Poppins', sans-serif; color: #5C4033; }
+
+      /* ---------- SIDEBAR LAYOUT ---------- */
+      #sidebar-wrapper.sidebar-outer {
+        position: fixed;
+        top: 0;
+        left: -250px; /* hidden by default on small screens */
+        height: 100vh;
+        width: 260px;
+        z-index: 1050;
+        transition: left 0.28s ease;
+        padding: 18px 12px;
+      }
+
+      /* inner panel */
+      #sidebar-wrapper .sidebar-inner {
+        background: rgba(187,59,23,0.98);
+        border-radius: 12px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+      }
+
+      /* slide in */
+      #wrapper.toggled #sidebar-wrapper { left: 12px; }
+
+      /* brand area */
+      .brand { border-bottom: 1px solid rgba(255,255,255,0.06); gap: .5rem; }
+      .brand-logo { height: 44px; width:44px; object-fit: contain; }
+      .brand-title { font-family: 'Poppins', sans-serif; color: #fff; font-weight:700; font-size:1.05rem; }
+
+      /* profile */
+      .profile { margin-top:.8rem; padding:12px; gap:.6rem; align-items:center; }
+      .avatar { height:44px; width:44px; border-radius:10px; background:rgba(0,0,0,0.12); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family:'Poppins'; }
+
+      /* nav items */
+      nav.nav .nav-link, .list-group .list-group-item {
+        color: #5C4033;
+        margin: 6px 6px;
+        border-radius: 10px;
+        transition: all .18s ease;
+        display:flex;
+        align-items:center;
+        padding: .6rem 1rem;
+        background: transparent;
+      }
+      nav.nav .nav-link:hover, .list-group .list-group-item:hover {
+  background: rgba(253, 202, 188, 0.38); 
+  transform: translateX(6px);
+  color: #270d01ff !important;   
+}
+      nav.nav .nav-link.active { background: rgba(0,0,0,0.14); box-shadow: inset 0 0 0 2px rgba(0,0,0,0.06); }
+
+      .sidebar-spacer { flex:1 1 auto; }
+      .sidebar-footer { border-top: 1px solid rgba(255,255,255,0.06); }
+
+      /* overlay */
+      #sidebar-overlay { display:none; position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.42); z-index:1040; }
+      #wrapper.toggled #sidebar-overlay { display:block; }
+
+      /* navbar */
+      .navbar { background-color:#fff !important; border-bottom: 2px solid rgba(187,59,23,0.2); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      .navbar .navbar-brand { font-family:'Poppins',sans-serif; color:#5C4033 !important; font-weight:600; }
+
+      /* content */
+      #page-content-wrapper { min-height:100vh; transition: margin-left 0.3s ease; }
+
+      /* cards */
+      .card { border:none; border-radius:15px; box-shadow:0 3px 8px rgba(0,0,0,0.05); background:#fff; }
+      .card h5 { font-weight:600; color:#5C4033; }
+
+      /* large screen: show sidebar */
+      @media (min-width: 992px) {
+        #sidebar-wrapper.sidebar-outer { left: 12px; } /* visible */
+        #page-content-wrapper { margin-left: 296px; padding: 24px; } /* make room */
+        #sidebar-overlay { display:none !important; }
+        /* hide mobile toggle on lg+ */
+        #menu-toggle { display: none !important; }
+      }
+
+      /* Product Cards */
+.product-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Uniform image height */
+.card-img-wrapper {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #f4efec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* for image */
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  background-color: #f8f4f2; 
+  padding: 10px; 
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.02); 
+}
+
+
+/* Product details */
+.card-title {
+  color: #5C4033;
+  font-family: 'Poppins', sans-serif;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: #4b3a2f;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Buttons */
+.btn-brown {
+  background-color: #5C4033;
+  color: #fff;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+.btn-brown:hover {
+  background-color: #BB3B17;
+  color: #fff;
+}
+
+/* Modal header branding */
+.bg-brown {
+  background-color: #5C4033 !important;
+}
+.text-brown {
+  color: #5C4033 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .card-img-wrapper {
+    height: 180px;
+  }
+}
+
+    </style>
+
+    {% block javascripts %}{% endblock %}
+  </body>
 </html>
